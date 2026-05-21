@@ -1,0 +1,1 @@
+print(""C:\Users\Janiv Vincent\anaconda3\Scripts\activate" && conda activate env_for_deepface")
