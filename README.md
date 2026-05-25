@@ -3,7 +3,7 @@
 A professional, production-grade attendance management system for academic institutions utilizing a unified single-port architecture.
 
 - **Frontend:** React + Tailwind CSS + Framer Motion (Glassmorphic Faculty Dashboard)
-- **Backend:** FastAPI REST API (Python 3.9+)
+- **Backend:** FastAPI REST API (Python 3.10 or lower — do NOT upgrade Python version)
 - **AI Engine:** OpenCV + MediaPipe + DeepFace / ArcFace (Embeddings-based matching)
 - **Database:** PostgreSQL (with `pgvector` / standard relationships)
 
@@ -31,10 +31,13 @@ Follow these steps to configure your local development environment:
    ```
    *(Note: The FastAPI engine automatically provisions all required SQL tables, keys, and schemas inside PostgreSQL on its first startup!)*
 
-### 2. Python 3.9 Virtual Environment Setup
-Because modern machine learning packages (like TensorFlow and DeepFace) do not support Python 3.14+ yet, you must use **Python 3.9** (standard and pre-installed on macOS).
+### 2. Python Virtual Environment Setup (Python 3.10 or Lower Only)
+Because modern machine learning packages (like TensorFlow and DeepFace) have strict compatibility constraints, you **MUST use Python 3.10 or a lower version** (e.g. Python 3.9 or 3.10). 
 
-1. In the root directory, create a Python 3.9 virtual environment:
+> [!WARNING]
+> Please keep the Python version at **3.10 or lower** instead of upgrading the Python version! Upgrading to higher Python versions (like 3.11, 3.12, 3.13, or 3.14) will cause installation failures with TensorFlow and DeepFace.
+
+1. In the root directory, create your virtual environment (using Python 3.10 or lower, such as your macOS native `/usr/bin/python3` which is Python 3.9):
    ```bash
    rm -rf venv
    /usr/bin/python3 -m venv venv
@@ -47,7 +50,7 @@ Because modern machine learning packages (like TensorFlow and DeepFace) do not s
    ```bash
    venv/bin/pip install -r requirements.txt
    ```
-   *(Note: This uses an automatic version resolver that finds precompiled wheels for TensorFlow, opencv, and deepface instantly without compiler bottlenecks!)*
+   *(Note: This automatically fetches compatible precompiled wheels for TensorFlow, OpenCV, and DeepFace immediately without compiler or package mismatches!)*
 
 ### 3. Frontend Bundle Compilation
 To serve the frontend on a single port, compile the React assets into the distribution directory:
