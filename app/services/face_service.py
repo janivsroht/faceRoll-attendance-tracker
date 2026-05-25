@@ -8,7 +8,7 @@ DETECTOR = "mtcnn"
 THRESHOLD = 0.55
 
 
-def get_embedding_from_bytes(image_bytes: bytes) -> list | None:
+def get_embedding_from_bytes(image_bytes: bytes):
     with tempfile.NamedTemporaryFile(delete=False, suffix=".jpg") as tmp:
         tmp.write(image_bytes)
         tmp_path = tmp.name
@@ -58,8 +58,8 @@ def cosine_similarity(vec1: list, vec2: list) -> float:
 
 def find_matching_student(
     face_embeddings: list,
-    all_embeddings: list[dict]
-) -> dict | None:
+    all_embeddings: list
+):
     """
     all_embeddings is now a list of:
     {"student_id": ..., "embedding": [...]}

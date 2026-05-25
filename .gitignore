@@ -17,3 +17,11 @@ __pycache__/
 # OS files
 .DS_Store
 Thumbs.db
+
+# Databases
+*.db
+attendance.db
+
+# Frontend builds
+frontend/dist/
+node_modules/
