@@ -1,4 +1,4 @@
-## FaceRoll Attendance Tracker
+## SayCheese: Attendance Tracker
 
 A modern AI-powered attendance management system built for academic institutions.
 
